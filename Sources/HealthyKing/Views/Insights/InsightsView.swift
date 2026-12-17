@@ -66,6 +66,9 @@ struct InsightsView: View {
     // MARK: Time-aware summary
 
     private var summaryCard: some View {
+        ZStack(alignment: .topTrailing) {
+            AmbientGlow(colors: Brand.gradient)
+
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 Image(systemName: "sparkles")
@@ -95,9 +98,10 @@ struct InsightsView: View {
                     .font(.caption2)
                     .foregroundStyle(.white.opacity(0.7))
             }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .background(Brand.linear, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
     }
 

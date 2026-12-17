@@ -6,6 +6,9 @@ struct MainTabView: View {
             InsightsView()
                 .tabItem { Label("洞察", systemImage: "sparkles.rectangle.stack.fill") }
 
+            StressView()
+                .tabItem { Label("压力", systemImage: "waveform.path.ecg.rectangle.fill") }
+
             TrendsListView()
                 .tabItem { Label("趋势", systemImage: "chart.line.uptrend.xyaxis") }
 
