@@ -19,7 +19,12 @@ struct RecoveryRingView: View {
 
     var body: some View {
         HStack(spacing: 16) {
-            ring
+            ZStack(alignment: .bottomTrailing) {
+                ring
+                MascotView(mood: MascotMood(recovery: result?.band ?? .moderate), size: 40, showsLeaf: false)
+                    .offset(x: 6, y: 4)
+            }
+            .frame(width: ringSize, height: ringSize)
 
             VStack(alignment: .leading, spacing: 5) {
                 Text("恢复评分")

@@ -113,6 +113,8 @@ struct StressView: View {
                 }
                 .frame(width: 124, height: 124)
 
+                MascotView(mood: MascotMood(stress: stress.band), size: 58, showsLeaf: false)
+
                 VStack(alignment: .leading, spacing: 8) {
                     Text("生理压力")
                         .font(.caption.weight(.semibold))
@@ -212,8 +214,7 @@ struct StressView: View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "近 30 天压力趋势", systemImage: "chart.xyaxis.line")
             if history.isEmpty {
-                ContentUnavailableView("数据积累中", systemImage: "chart.line.uptrend.xyaxis",
-                                       description: Text("连续记录两周后即可看到压力曲线"))
+                MascotEmptyView(title: "数据积累中", message: "连续记录两周后即可看到压力曲线", mood: .sleepy)
                     .frame(height: 180)
             } else {
                 Chart {

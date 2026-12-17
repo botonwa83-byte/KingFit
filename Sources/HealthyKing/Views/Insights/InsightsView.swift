@@ -71,11 +71,7 @@ struct InsightsView: View {
 
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                Image(systemName: "sparkles")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Brand.linear, in: Circle())
+                MascotView(mood: MascotMood(recovery: dataStore.recovery?.band ?? .moderate), size: 52, showsLeaf: false)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(AppInsightBuilder.greeting())

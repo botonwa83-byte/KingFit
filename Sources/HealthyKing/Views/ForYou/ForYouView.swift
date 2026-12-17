@@ -40,11 +40,7 @@ struct ForYouView: View {
     private func guidanceCard(_ recommendation: DailyRecommendation) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
-                Image(systemName: recommendation.icon)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 42, height: 42)
-                    .background(Brand.linear, in: Circle())
+                MascotView(mood: MascotMood(recovery: dataStore.recovery?.band ?? .moderate), size: 50, showsLeaf: false)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("今日建议")
                         .font(.caption.weight(.semibold))

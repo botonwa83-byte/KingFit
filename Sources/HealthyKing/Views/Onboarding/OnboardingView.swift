@@ -14,16 +14,8 @@ struct OnboardingView: View {
             ScrollView {
                 VStack(spacing: 24) {
                     VStack(spacing: 14) {
-                        ZStack {
-                            Circle()
-                                .fill(Brand.linear)
-                                .frame(width: 92, height: 92)
-                                .shadow(color: Brand.primary.opacity(0.4), radius: 14, x: 0, y: 8)
-                            Image(systemName: "waveform.path.ecg")
-                                .font(.system(size: 36, weight: .semibold))
-                                .foregroundStyle(.white)
-                        }
-                        .padding(.top, 8)
+                        MascotView(mood: .happy, size: 108)
+                            .padding(.top, 8)
 
                         Text("KingFit · 个人健康趋势教练")
                             .font(.largeTitle.bold())

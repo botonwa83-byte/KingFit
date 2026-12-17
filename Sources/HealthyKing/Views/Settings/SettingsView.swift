@@ -21,6 +21,16 @@ struct SettingsView: View {
         NavigationStack {
             List {
                 Section {
+                    HStack(spacing: 14) {
+                        MascotView(mood: .happy, size: 56, showsLeaf: true)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("KingFit").font(.headline)
+                            Text("你的私人健康趋势伙伴").font(.caption).foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.vertical, 4)
+
                     Label {
                         Text(ComplianceCopy.onboardingDisclaimer)
                             .font(.caption)

@@ -97,18 +97,30 @@ extension MetricType {
 /// Apple-Fitness-style "alive but light" canvas.
 struct ScreenBackground: View {
     var tint: Color = Brand.primary
+    @State private var animate = false
 
     var body: some View {
         ZStack {
             Color(uiColor: .systemGroupedBackground)
             RadialGradient(
-                colors: [tint.opacity(0.18), .clear],
+                colors: [tint.opacity(0.20), .clear],
                 center: .topTrailing,
                 startRadius: 0,
-                endRadius: 420
+                endRadius: animate ? 460 : 400
+            )
+            RadialGradient(
+                colors: [tint.opacity(0.10), .clear],
+                center: .bottomLeading,
+                startRadius: 0,
+                endRadius: animate ? 380 : 320
             )
         }
         .ignoresSafeArea()
+        .onAppear {
+            withAnimation(.easeInOut(duration: 6).repeatForever(autoreverses: true)) {
+                animate = true
+            }
+        }
     }
 }
 

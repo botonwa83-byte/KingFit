@@ -27,7 +27,7 @@ struct TrainingLoadView: View {
                         }
                         .cardStyle()
                     } else {
-                        ContentUnavailableView("训练负荷数据积累中", systemImage: "figure.run", description: Text("持续记录锻炼后即可看到趋势"))
+                        MascotEmptyView(title: "训练负荷数据积累中", message: "持续记录锻炼后即可看到趋势", mood: .curious)
                             .cardStyle()
                     }
                 }

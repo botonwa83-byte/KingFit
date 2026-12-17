@@ -100,7 +100,7 @@ struct SleepDetailView: View {
                 }
 
                 if latest == nil && !hasTrendData {
-                    ContentUnavailableView("暂无睡眠数据", systemImage: "bed.double", description: Text("佩戴 Apple Watch 入睡后即可看到详细分析"))
+                    MascotEmptyView(title: "暂无睡眠数据", message: "佩戴 Apple Watch 入睡后即可看到详细分析", mood: .sleepy)
                         .cardStyle()
                 }
             }

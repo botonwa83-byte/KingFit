@@ -90,7 +90,7 @@ struct TrendsListView: View {
             }
             .overlay {
                 if allAvailable.isEmpty {
-                    ContentUnavailableView("暂无趋势数据", systemImage: "chart.line.uptrend.xyaxis", description: Text("下拉刷新或稍后再来看看"))
+                    MascotEmptyView(title: "暂无趋势数据", message: "下拉刷新或稍后再来看看，小助手会陪你一起等待。", mood: .curious)
                 }
             }
             .refreshable { await dataStore.refresh() }
