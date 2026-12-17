@@ -32,6 +32,7 @@ struct TrainingLoadView: View {
                     }
                 }
                 .padding()
+                .responsiveContentWidth()
             }
             .background(ScreenBackground())
             .navigationTitle("训练负荷")

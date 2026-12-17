@@ -148,6 +148,7 @@ struct MetricDetailView: View {
                 }
             }
             .padding()
+            .responsiveContentWidth()
         }
         .background(ScreenBackground(tint: metric.gradientColors.last ?? Brand.primary))
         .navigationTitle(metric.displayName)

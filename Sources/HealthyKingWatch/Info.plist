@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>KingFit</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -12,18 +14,14 @@
 	<string>6.0</string>
 	<key>CFBundleName</key>
 	<string>KingFit</string>
-	<key>CFBundleDisplayName</key>
-	<string>KingFit</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>用于读取心率、HRV、睡眠、血氧等数据，在你的Watch上独立生成趋势与恢复评分。</string>
-	<key>NSHealthUpdateUsageDescription</key>
-	<string>用于在你确认后将健康与训练相关记录写入健康App，帮助保持个人数据同步。</string>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKCompanionAppBundleIdentifier</key>

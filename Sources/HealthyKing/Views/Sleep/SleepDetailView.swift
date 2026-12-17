@@ -105,6 +105,7 @@ struct SleepDetailView: View {
                 }
             }
             .padding()
+            .responsiveContentWidth()
         }
         .background(ScreenBackground(tint: Color(hex: 0x5B3CC4)))
         .navigationTitle("睡眠")

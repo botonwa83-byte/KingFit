@@ -11,9 +11,9 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: ""
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "Z7F8BY55DS"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
 
 packages:
   HealthyKingKit:
@@ -37,10 +37,13 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: KingFit
         CFBundleName: KingFit
         NSHealthShareUsageDescription: "用于读取心率、HRV、睡眠、血氧等数据，在本机生成你的个人趋势与恢复评分。"
-        NSHealthUpdateUsageDescription: "用于在你确认后将健康与训练相关记录写入健康App，帮助保持个人数据同步。"
     entitlements:
       path: Sources/HealthyKing/HealthyKing.entitlements
       properties:
@@ -69,10 +72,11 @@ targets:
       properties:
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.healthyking.app
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: KingFit
         CFBundleName: KingFit
         NSHealthShareUsageDescription: "用于读取心率、HRV、睡眠、血氧等数据，在你的Watch上独立生成趋势与恢复评分。"
-        NSHealthUpdateUsageDescription: "用于在你确认后将健康与训练相关记录写入健康App，帮助保持个人数据同步。"
         WKRunsIndependentlyOfCompanionApp: true
     entitlements:
       path: Sources/HealthyKingWatch/HealthyKingWatch.entitlements
@@ -100,13 +104,14 @@ targets:
       properties:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: KingFit
         CFBundleName: KingFit
     entitlements:
       path: Sources/HealthyKingWidget/HealthyKingWidget.entitlements
       properties:
         com.apple.developer.healthkit: true
-        com.apple.developer.healthkit.access: []
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.healthyking.app.watchkitapp.widget

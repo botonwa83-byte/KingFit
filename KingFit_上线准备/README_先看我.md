@@ -1,6 +1,6 @@
 # KingFit 上线准备包
 
-生成于 2026-06-29，对应版本 1.0(1)，Bundle ID `com.healthyking.app`。结构参照桌面上的 EngApex / GeogApex 上线准备包，但已按健康类 App 的审核重点重写。
+生成于 2026-06-29，对应版本 1.1(2)，Bundle ID `com.healthyking.app`。结构参照桌面上的 EngApex / GeogApex 上线准备包，但已按健康类 App 的审核重点重写。
 
 ## 文件导览
 
@@ -36,7 +36,7 @@
 
 ## 当前工程状态（2026-06-29）
 
-- 版本号：1.0(1)
+- 版本号：1.1(2)
 - Bundle ID：`com.healthyking.app`
 - 最低 iOS：17.0
 - 最低 watchOS：10.0

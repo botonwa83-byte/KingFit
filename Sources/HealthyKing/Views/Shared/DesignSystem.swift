@@ -158,6 +158,61 @@ struct GradientIconChip: View {
     }
 }
 
+// MARK: - Adaptive layout (foldable / large-screen iPhone)
+
+/// Layout rules for an unfolded (foldable) iPhone, where the app receives a
+/// regular horizontal size class and a much wider canvas than a phone.
+enum AdaptiveLayout {
+    /// Keeps text at a readable measure instead of stretching card content
+    /// across the full unfolded width.
+    static let compactContentWidth: CGFloat = 560
+    static let regularContentWidth: CGFloat = 820
+
+    /// Default number of columns used when the device reports a regular
+    /// horizontal size class (unfolded / landscape / large screen).
+    static let regularColumns = 2
+}
+
+/// Caps content at a comfortable reading width and centers it on wide screens.
+/// On a compact phone this is effectively a no-op.
+struct ResponsiveContentWidth: ViewModifier {
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    func body(content: Content) -> some View {
+        let limit = sizeClass == .regular
+            ? AdaptiveLayout.regularContentWidth
+            : AdaptiveLayout.compactContentWidth
+        content
+            .frame(maxWidth: limit)
+            .frame(maxWidth: .infinity)
+    }
+}
+
+/// Grid columns that reflow from one column on a phone to multiple columns
+/// when the foldable screen is unfolded.
+struct AdaptiveColumns {
+    let compact: Int
+    let regular: Int
+
+    init(compact: Int = 1, regular: Int = AdaptiveLayout.regularColumns) {
+        self.compact = compact
+        self.regular = regular
+    }
+
+    func resolve(_ sizeClass: UserInterfaceSizeClass?) -> [GridItem] {
+        let count = sizeClass == .regular ? regular : compact
+        return Array(repeating: GridItem(.flexible(), spacing: 12), count: count)
+    }
+}
+
+extension View {
+    /// Apply a centered, max-width container — the standard treatment for
+    /// scrollable content on a foldable / large-screen iPhone.
+    func responsiveContentWidth() -> some View {
+        modifier(ResponsiveContentWidth())
+    }
+}
+
 // MARK: - Mini area chart (sparkline)
 
 /// Compact gradient-filled area chart for metric rows. The Y domain hugs the

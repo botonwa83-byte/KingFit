@@ -3,6 +3,7 @@ import HealthyKingKit
 
 struct DashboardView: View {
     @EnvironmentObject private var dataStore: HealthDataStore
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     /// Every tracked metric, in a stable display order, so the home page is a
     /// *complete* picture rather than only the metrics that happen to have a
@@ -25,9 +26,7 @@ struct DashboardView: View {
                 VStack(spacing: 16) {
                     dateBanner
 
-                    RecoveryRingView(result: dataStore.recovery)
-
-                    TrainingLoadCard(result: dataStore.trainingLoad)
+                    heroCards
 
                     todayActivityCard
 
@@ -53,6 +52,7 @@ struct DashboardView: View {
                     }
                 }
                 .padding()
+                .responsiveContentWidth()
             }
             .background(ScreenBackground())
             .scrollContentBackground(.hidden)
@@ -70,6 +70,23 @@ struct DashboardView: View {
         .task {
             if !dataStore.hasLoadedOnce {
                 await dataStore.refresh()
+            }
+        }
+    }
+
+    /// On an unfolded / landscape screen the two hero cards sit side by side;
+    /// on a phone they stack vertically as before.
+    @ViewBuilder
+    private var heroCards: some View {
+        if sizeClass == .regular {
+            HStack(alignment: .top, spacing: 16) {
+                RecoveryRingView(result: dataStore.recovery)
+                TrainingLoadCard(result: dataStore.trainingLoad)
+            }
+        } else {
+            VStack(spacing: 16) {
+                RecoveryRingView(result: dataStore.recovery)
+                TrainingLoadCard(result: dataStore.trainingLoad)
             }
         }
     }
@@ -184,17 +201,19 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 4) {
             SectionHeader(title: "全部健康指标", systemImage: "waveform.path.ecg")
                 .padding(.bottom, 4)
-            ForEach(Array(orderedMetrics.enumerated()), id: \.element) { index, metric in
-                NavigationLink(value: metric) {
-                    DetailedMetricRow(
-                        metric: metric,
-                        insight: dataStore.insights[metric],
-                        series: dataStore.metricSeries[metric]
-                    )
-                }
-                .buttonStyle(.plain)
-                if index < orderedMetrics.count - 1 {
-                    Divider().opacity(0.4)
+            LazyVGrid(columns: AdaptiveColumns().resolve(sizeClass), spacing: 0) {
+                ForEach(Array(orderedMetrics.enumerated()), id: \.element) { index, metric in
+                    NavigationLink(value: metric) {
+                        DetailedMetricRow(
+                            metric: metric,
+                            insight: dataStore.insights[metric],
+                            series: dataStore.metricSeries[metric]
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    if sizeClass != .regular && index < orderedMetrics.count - 1 {
+                        Divider().opacity(0.4)
+                    }
                 }
             }
         }
@@ -316,7 +335,7 @@ private struct DetailedMetricRow: View {
 
 /// One big-number activity stat (steps / energy / exercise) with a gradient
 /// icon — the home-screen "today" tiles.
-private struct ActivityTile: View {
+struct ActivityTile: View {
     let icon: String
     let value: String
     let unit: String

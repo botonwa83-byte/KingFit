@@ -27,6 +27,15 @@ final class HealthDataStore: ObservableObject {
     /// calculation -- never transmitted anywhere.
     var age: Int = 30
     var biologicalSex: BiologicalSexInput = .unspecified
+    private var didSetProfileManually = false
+
+    /// Records the profile explicitly entered during onboarding so a later
+    /// refresh cannot silently overwrite it with the Health app profile.
+    func setProfile(age: Int, sex: BiologicalSexInput) {
+        self.age = age
+        self.biologicalSex = sex
+        didSetProfileManually = true
+    }
 
     func requestAuthorizationAndLoad() async {
         isLoading = true
@@ -48,9 +57,14 @@ final class HealthDataStore: ObservableObject {
 
             let today = Date()
             insights = insightEngine.insights(for: seriesList, asOf: today)
-            let profile = healthKit.biologicalProfile()
-            age = profile.age ?? age
-            biologicalSex = profile.sex
+            if !didSetProfileManually {
+                let profile = healthKit.biologicalProfile()
+                if let profileAge = profile.age { age = profileAge }
+                switch profile.sex {
+                case .male, .female: biologicalSex = profile.sex
+                case .unspecified: break
+                }
+            }
             recovery = recoveryEngine.score(from: insights)
             trainingLoad = try await computeTrainingLoad(asOf: today)
             todayActivity = try? await healthKit.fetchTodayActivity()

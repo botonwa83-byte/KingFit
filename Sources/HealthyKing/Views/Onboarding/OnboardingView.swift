@@ -96,6 +96,7 @@ struct OnboardingView: View {
                     }
                 }
                 .padding()
+                .responsiveContentWidth()
             }
             .background(ScreenBackground())
             .navigationBarHidden(true)
@@ -105,8 +106,7 @@ struct OnboardingView: View {
     private func connect() async {
         isConnecting = true
         defer { isConnecting = false }
-        dataStore.age = Int(age)
-        dataStore.biologicalSex = sex
+        dataStore.setProfile(age: Int(age), sex: sex)
         await dataStore.requestAuthorizationAndLoad()
         if dataStore.lastError == nil {
             onFinished()

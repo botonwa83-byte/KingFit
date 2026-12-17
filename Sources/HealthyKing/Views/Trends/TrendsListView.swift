@@ -3,6 +3,24 @@ import HealthyKingKit
 
 struct TrendsListView: View {
     @EnvironmentObject private var dataStore: HealthDataStore
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var searchText = ""
+    @AppStorage("favoriteMetrics") private var favoritesRaw = ""
+
+    private var favoriteMetrics: Set<MetricType> {
+        Set(favoritesRaw.split(separator: ",").compactMap { MetricType(rawValue: String($0)) })
+    }
+
+    private func toggleFavorite(_ metric: MetricType) {
+        var set = favoriteMetrics
+        if set.contains(metric) { set.remove(metric) } else { set.insert(metric) }
+        favoritesRaw = set.map(\.rawValue).sorted().joined(separator: ",")
+    }
+
+    private func matches(_ metric: MetricType) -> Bool {
+        guard !searchText.isEmpty else { return true }
+        return metric.displayName.localizedCaseInsensitiveContains(searchText)
+    }
 
     /// Metrics grouped into meaningful sections, Gentler-Streak "Health
     /// Metrics" style, rather than one flat list.
@@ -40,23 +58,20 @@ struct TrendsListView: View {
                 VStack(spacing: 16) {
                     summaryHeader
 
+                    favoritesSection
+
                     ForEach(groups, id: \.title) { group in
-                        let metrics = availableMetrics(group.metrics)
+                        let metrics = availableMetrics(group.metrics).filter(matches)
                         if !metrics.isEmpty {
                             VStack(alignment: .leading, spacing: 4) {
                                 SectionHeader(title: group.title, systemImage: group.icon)
                                     .padding(.bottom, 4)
-                                ForEach(Array(metrics.enumerated()), id: \.element) { index, metric in
-                                    NavigationLink(value: metric) {
-                                        TrendRow(
-                                            metric: metric,
-                                            insight: dataStore.insights[metric],
-                                            series: dataStore.metricSeries[metric]
-                                        )
-                                    }
-                                    .buttonStyle(.plain)
-                                    if index < metrics.count - 1 {
-                                        Divider().opacity(0.4)
+                                LazyVGrid(columns: AdaptiveColumns().resolve(sizeClass), spacing: 0) {
+                                    ForEach(Array(metrics.enumerated()), id: \.element) { index, metric in
+                                        metricRow(metric)
+                                        if sizeClass != .regular && index < metrics.count - 1 {
+                                            Divider().opacity(0.4)
+                                        }
                                     }
                                 }
                             }
@@ -65,9 +80,11 @@ struct TrendsListView: View {
                     }
                 }
                 .padding()
+                .responsiveContentWidth()
             }
             .background(ScreenBackground())
             .navigationTitle("健康指标")
+            .searchable(text: $searchText, prompt: "搜索健康指标")
             .navigationDestination(for: MetricType.self) { metric in
                 MetricDestinationView(metric: metric)
             }
@@ -77,6 +94,57 @@ struct TrendsListView: View {
                 }
             }
             .refreshable { await dataStore.refresh() }
+        }
+    }
+
+    @ViewBuilder
+    private var favoritesSection: some View {
+        let favorites = availableMetrics(MetricType.allCases)
+            .filter { favoriteMetrics.contains($0) && matches($0) }
+        if !favorites.isEmpty {
+            VStack(alignment: .leading, spacing: 4) {
+                SectionHeader(title: "已收藏", systemImage: "star.fill")
+                    .padding(.bottom, 4)
+                LazyVGrid(columns: AdaptiveColumns().resolve(sizeClass), spacing: 0) {
+                    ForEach(Array(favorites.enumerated()), id: \.element) { index, metric in
+                        metricRow(metric)
+                        if sizeClass != .regular && index < favorites.count - 1 {
+                            Divider().opacity(0.4)
+                        }
+                    }
+                }
+            }
+            .cardStyle()
+        }
+    }
+
+    @ViewBuilder
+    private func metricRow(_ metric: MetricType) -> some View {
+        NavigationLink(value: metric) {
+            TrendRow(
+                metric: metric,
+                insight: dataStore.insights[metric],
+                series: dataStore.metricSeries[metric]
+            )
+            .overlay(alignment: .topTrailing) {
+                if favoriteMetrics.contains(metric) {
+                    Image(systemName: "star.fill")
+                        .font(.caption2)
+                        .foregroundStyle(.yellow)
+                        .padding(.trailing, 4)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button {
+                toggleFavorite(metric)
+            } label: {
+                Label(
+                    favoriteMetrics.contains(metric) ? "取消收藏" : "收藏指标",
+                    systemImage: favoriteMetrics.contains(metric) ? "star.slash" : "star"
+                )
+            }
         }
     }
 
